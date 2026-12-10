@@ -1,0 +1,66 @@
+﻿<Page x:Class="_1624_Gadzhieva.Pages.UserPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Пользователь">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <WrapPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Center">
+            <TextBlock Text="Поиск по ФИО:" Margin="8,0,0,0"/>
+            <TextBox Name="TextBoxSearch" Width="220" MaxLength="100" Tag="Введите ФИО"
+                     TextChanged="TextBoxSearch_TextChanged"
+                     ToolTip="Поиск выполняется по части ФИО без учёта регистра"/>
+            <TextBlock Text="Сортировка:" Margin="8,0,0,0"/>
+            <ComboBox Name="CmbSorting" Width="170" SelectionChanged="CmbSorting_SelectionChanged"
+                      ToolTip="Порядок сортировки по ФИО">
+                <ComboBoxItem Content="По возрастанию"/>
+                <ComboBoxItem Content="По убыванию"/>
+            </ComboBox>
+            <CheckBox Name="CheckUser" Content="Только пользователи"
+                      Checked="CheckUser_Checked" Unchecked="CheckUser_Unchecked"
+                      ToolTip="Показывать только записи с ролью «Пользователь»"/>
+            <Button Name="ButtonClear" Content="Очистить фильтр" Click="ButtonClear_Click"
+                    ToolTip="Сбросить поиск, сортировку и фильтр"/>
+            <Button Name="ButtonTransport" Content="Трансп. задача" Click="ButtonTransport_Click"
+                    ToolTip="Открыть модуль решения транспортной задачи"/>
+        </WrapPanel>
+
+        <ListView Name="ListUser" Grid.Row="1"
+                  ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                  HorizontalContentAlignment="Center">
+            <ListView.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <WrapPanel Orientation="Horizontal" HorizontalAlignment="Center"/>
+                </ItemsPanelTemplate>
+            </ListView.ItemsPanel>
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Width="260" Margin="5">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="220"/>
+                            <RowDefinition Height="auto"/>
+                        </Grid.RowDefinitions>
+                        <Image Width="220" Grid.Row="1" Stretch="UniformToFill" HorizontalAlignment="Center">
+                            <Image.Source>
+                                <Binding Path="Photo">
+                                    <Binding.TargetNullValue>
+                                        <ImageSource>/Resources/DefaultPhoto.png</ImageSource>
+                                    </Binding.TargetNullValue>
+                                </Binding>
+                            </Image.Source>
+                        </Image>
+                        <TextBlock Grid.Row="0" Width="250" TextAlignment="Center" TextWrapping="Wrap"
+                                   HorizontalAlignment="Center" FontSize="18" FontWeight="Bold"
+                                   Text="{Binding FIO}"/>
+                        <TextBlock Grid.Row="2" Width="250" TextAlignment="Left"
+                                   HorizontalAlignment="Center" FontSize="18" Text="{Binding Role}"/>
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</Page>

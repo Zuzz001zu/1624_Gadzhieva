@@ -1,0 +1,30 @@
+﻿<Page x:Class="_1624_Gadzhieva.Pages.RegPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Регистрация">
+    <Grid>
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Width="380">
+            <TextBlock Text="Регистрация пользователя" FontSize="18pt" FontWeight="Bold"
+                       HorizontalAlignment="Center" Margin="0,0,0,10"/>
+            <TextBlock Text="ФИО" Margin="8,0"/>
+            <TextBox Name="TextBoxFIO" MaxLength="100" Tag="Иванова Анна Сергеевна"
+                     PreviewTextInput="TextBoxFIO_PreviewTextInput"
+                     ToolTip="Введите фамилию, имя и отчество (только русские буквы)"/>
+            <TextBlock Text="Логин" Margin="8,0"/>
+            <TextBox Name="TextBoxLogin" MaxLength="30" Tag="Придумайте логин"
+                     ToolTip="Логин должен быть уникальным, до 30 символов"/>
+            <TextBlock Text="Пароль" Margin="8,0"/>
+            <PasswordBox Name="PasswordBox"
+                         ToolTip="Не менее 6 символов, только латиница и цифры, хотя бы одна цифра"/>
+            <TextBlock Text="Повторите пароль" Margin="8,0"/>
+            <PasswordBox Name="PasswordBoxRepeat" ToolTip="Повторите введённый пароль"/>
+            <TextBlock Text="Роль" Margin="8,0"/>
+            <ComboBox Name="CmbRole" SelectedIndex="1" ToolTip="Выберите роль пользователя">
+                <ComboBoxItem Content="Администратор"/>
+                <ComboBoxItem Content="Пользователь"/>
+            </ComboBox>
+            <Button Name="ButtonRegister" Content="Регистрация" Click="ButtonRegister_Click"
+                    ToolTip="Зарегистрировать нового пользователя" Margin="0,12,0,0"/>
+        </StackPanel>
+    </Grid>
+</Page>

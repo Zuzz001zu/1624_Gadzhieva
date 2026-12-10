@@ -1,0 +1,31 @@
+﻿<Page x:Class="_1624_Gadzhieva.Pages.TransportPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Транспортная задача">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="10">
+            <TextBlock Text="Транспортная задача (вариант 3)" FontSize="16pt" FontWeight="Bold" Margin="8"/>
+            <TextBlock TextWrapping="Wrap" Margin="8" TextAlignment="Justify"
+                       ToolTip="Условие задачи из методической разработки">
+                <Run FontWeight="Bold" Text="Задание. "/>
+                <Run Text="Имеются три пункта поставки однородного груза A1, A2, A3 и пять пунктов B1, B2, B3, B4, B5 потребления этого груза. На пунктах A1, A2 и A3 находится груз соответственно в количестве a1, a2 и a3 тонн. В пункты B1, B2, B3, B4, B5 требуется доставить соответственно b1, b2, b3, b4, b5 тонн груза. Расстояния между пунктами поставки и пунктами потребления приведены в таблице. Найти такой план закрепления потребителей за поставщиками однородного груза, чтобы общие затраты по перевозкам были минимальными."/>
+            </TextBlock>
+            <TextBlock Text="Исходные данные: тарифы (расстояния), запасы поставщиков и потребности потребителей"
+                       FontWeight="Bold" TextWrapping="Wrap" Margin="8"/>
+            <Grid Name="GridInput" HorizontalAlignment="Left"
+                  ToolTip="Вводите только целые положительные числа"/>
+            <WrapPanel Margin="0,10,0,0">
+                <Button Name="ButtonNorthWest" Content="Северо-зап. угол" Click="ButtonNorthWest_Click"
+                        ToolTip="Построить опорный план методом северо-западного угла"/>
+                <Button Name="ButtonMinElement" Content="Мин. элемент" Click="ButtonMinElement_Click"
+                        ToolTip="Построить опорный план методом минимального элемента"/>
+                <Button Name="ButtonReset" Content="Сбросить" Click="ButtonReset_Click"
+                        ToolTip="Восстановить исходные данные варианта 3"/>
+            </WrapPanel>
+            <TextBlock Name="TextBlockMethod" FontWeight="Bold" Margin="8"/>
+            <DataGrid Name="DataGridPlan" AutoGenerateColumns="True" IsReadOnly="True" Height="160"
+                      HorizontalAlignment="Left" ToolTip="Опорный план перевозок (пустая клетка - перевозки нет)"/>
+            <TextBlock Name="TextBlockResult" FontSize="14pt" Margin="8" TextWrapping="Wrap"/>
+        </StackPanel>
+    </ScrollViewer>
+</Page>
